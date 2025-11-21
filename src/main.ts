@@ -33,11 +33,11 @@ async function bootstrap() {
   );
 
   const config = new DocumentBuilder()
-    .setTitle('SEND TO GOOD API - DEVELOPMENT')
+    .setTitle('SEND GOOD API - DEVELOPMENT')
     .setDescription('The Core API development description')
     .setVersion('1.0')
     .addBearerAuth()
-    .addTag('SendToGood Core APIs')
+    .addTag('SendGood Core APIs')
     .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('docs', app, document);
