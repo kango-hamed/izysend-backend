@@ -1,0 +1,14 @@
+{
+    "services": {
+        "voucher":{
+            "CI": {
+                "wave": {
+                    "cash_in": "provider"
+                }
+            },
+            "FR": {
+                "operateur": "provider"
+            }
+        }
+    }
+}
