@@ -11,8 +11,8 @@ import { CountryCurrencyEnum, CountryStatusEnum } from '../enums/country.enum';
   name: 'countries',
 })
 export class Country {
-  @PrimaryGeneratedColumn()
-  id: number;
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
 
   @Column()
   name: string;
