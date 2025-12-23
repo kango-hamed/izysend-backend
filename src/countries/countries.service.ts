@@ -20,6 +20,18 @@ export class CountriesService {
     return await this.repository.find();
   }
 
+  async findById(id: string): Promise<Country> {
+    const country = await this.repository.findOne({
+      where: { id },
+    });
+
+    if (!country) {
+      throw new NotFoundException('Pays non trouvé');
+    }
+
+    return country;
+  }
+
   async getAllActiveCountries(): Promise<Country[]> {
     return await this.repository.find({
       where: {

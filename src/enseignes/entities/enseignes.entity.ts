@@ -7,13 +7,14 @@ import {
   ManyToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
+  JoinTable,
 } from 'typeorm';
-import { Bon } from '../../bons/entities/bons.entity';
 import { Partenaire } from 'src/partenaires/entities/partenaire.entity';
+import { Category } from 'src/categories/entities/category.entity';
+import { Country } from 'src/countries/entities/countries.entity';
+import { EnseignePrice } from '../interfaces/enseigne-price.interface';
 
-@Entity({
-  name: 'enseignes',
-})
+@Entity({ name: 'enseignes' })
 export class Enseigne {
   @PrimaryGeneratedColumn('uuid')
   id: string;
@@ -24,12 +25,42 @@ export class Enseigne {
   @Column()
   partenaireId: string;
 
+  @Column()
+  countryId: string;
+
+  @ManyToOne(() => Country, (country) => country.enseignes)
+  @JoinColumn({ name: 'countryId' })
+  country: Country;
+
+  @Column({
+    nullable: true,
+  })
+  logo: string;
+
   @ManyToOne(() => Partenaire, (partenaire) => partenaire.enseignes)
   @JoinColumn({ name: 'partenaireId' })
   partenaire: Partenaire;
 
-  @ManyToMany(() => Bon, (bon) => bon.enseignes)
-  bons: Bon[];
+  @ManyToMany(() => Category, (category) => category.enseignes, {
+    cascade: false, // important (on gère les catégories existantes)
+  })
+  @JoinTable({
+    name: 'enseignes_categories', // table de jointure
+    joinColumn: { name: 'enseigneId', referencedColumnName: 'id' },
+    inverseJoinColumn: { name: 'categoryId', referencedColumnName: 'id' },
+  })
+  categories: Category[];
+
+  @Column({
+    type: 'jsonb',
+    nullable: true,
+  })
+  prices: EnseignePrice[];
+
+  @Column({
+    default: true,
+  })
+  isActive: boolean;
 
   @CreateDateColumn()
   createdAt: Date;

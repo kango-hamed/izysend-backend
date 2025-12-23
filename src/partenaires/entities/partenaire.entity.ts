@@ -18,10 +18,14 @@ export class Partenaire {
   @Column()
   name: string;
 
-  @Column()
+  @Column({
+    nullable: true,
+  })
   email: string;
 
-  @Column()
+  @Column({
+    nullable: true,
+  })
   phoneNumber: string;
 
   @Column()

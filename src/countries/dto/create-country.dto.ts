@@ -14,10 +14,15 @@ export class CreateCountryDto {
   code: string;
 
   @IsEnum(CountryCurrencyEnum)
+  @ApiProperty({
+    example: CountryCurrencyEnum.XOF,
+  })
   currency: CountryCurrencyEnum;
 
   @IsEnum(CountryStatusEnum)
   @IsNotEmpty()
-  @ApiProperty()
+  @ApiProperty({
+    example: CountryStatusEnum.ACTIVE,
+  })
   status: CountryStatusEnum;
 }

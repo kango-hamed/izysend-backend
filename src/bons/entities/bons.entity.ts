@@ -4,11 +4,7 @@ import {
   Entity,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
-  ManyToMany,
-  JoinTable,
 } from 'typeorm';
-
-import { Enseigne } from '../../enseignes/entities/enseignes.entity';
 
 @Entity({
   name: 'bons',
@@ -35,9 +31,9 @@ export class Bon {
   @Column({ nullable: false })
   qrCode: string;
 
-  @ManyToMany(() => Enseigne, (enseigne) => enseigne.bons)
-  @JoinTable({ name: 'bon_enseignes' })
-  enseignes: Enseigne[];
+  // @ManyToMany(() => Enseigne, (enseigne) => enseigne.bons)
+  // @JoinTable({ name: 'bon_enseignes' })
+  // enseignes: Enseigne[];
 
   @CreateDateColumn()
   createdAt: Date;

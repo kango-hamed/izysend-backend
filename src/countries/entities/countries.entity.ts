@@ -2,10 +2,12 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
 import { CountryCurrencyEnum, CountryStatusEnum } from '../enums/country.enum';
+import { Enseigne } from 'src/enseignes/entities/enseignes.entity';
 
 @Entity({
   name: 'countries',
@@ -17,6 +19,18 @@ export class Country {
   @Column()
   name: string;
 
+  @Column({
+    nullable: true,
+    default: null,
+  })
+  isoCode: string;
+
+  @Column({
+    nullable: true,
+    default: null,
+  })
+  flag: string;
+
   @Column()
   code: string;
 
@@ -25,6 +39,9 @@ export class Country {
     enum: CountryCurrencyEnum,
   })
   currency: CountryCurrencyEnum;
+
+  @OneToMany(() => Enseigne, (enseigne) => enseigne.country)
+  enseignes: Enseigne[];
 
   @Column({
     type: 'enum',

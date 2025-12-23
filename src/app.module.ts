@@ -10,8 +10,8 @@ import { BonsModule } from './bons/bons.module';
 import { UsersModule } from './users/users.module';
 import { CollectionsModule } from './collections/collections.module';
 import { ProviderRoutingModule } from './provider-routing/provider-routing.module';
-import { AggregatorsService } from './aggregators/aggregators.service';
 import { PartenairesModule } from './partenaires/partenaires.module';
+import { CategoriesModule } from './categories/categories.module';
 
 @Module({
   imports: [
@@ -41,8 +41,9 @@ import { PartenairesModule } from './partenaires/partenaires.module';
     CollectionsModule,
     ProviderRoutingModule,
     PartenairesModule,
+    CategoriesModule,
   ],
   controllers: [AppController],
-  providers: [AppService, AggregatorsService],
+  providers: [AppService],
 })
 export class AppModule {}
