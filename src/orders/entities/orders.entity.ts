@@ -17,6 +17,17 @@ export class Order {
   amount: number;
 
   @Column({
+    nullable: true,
+  })
+  email: string;
+
+  @Column({
+    nullable: true,
+    name: 'phone_number',
+  })
+  phoneNumber: string;
+
+  @Column({
     type: 'enum',
     enum: CollectionStatusEnum,
     default: CollectionStatusEnum.PENDING,
@@ -30,6 +41,7 @@ export class Order {
 
   @Column({
     type: 'uuid',
+    nullable: true,
   })
   bonId: string;
 
@@ -44,6 +56,9 @@ export class Order {
     nullable: true,
   })
   user: Record<string, any>;
+
+  @Column()
+  countryId: string;
 
   @PrimaryGeneratedColumn()
   createdAt: Date;

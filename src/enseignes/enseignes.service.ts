@@ -9,6 +9,7 @@ import { Repository } from 'typeorm';
 import { CreateEnseigneDto } from './dto/create-enseigne.dto';
 import { CategoriesService } from 'src/categories/categories.service';
 import { CountriesService } from 'src/countries/countries.service';
+import { ZenditGateway } from 'src/gateways/zendit.gateway';
 
 @Injectable()
 export class EnseignesService {
@@ -17,6 +18,7 @@ export class EnseignesService {
     private repository: Repository<Enseigne>,
     private readonly categoriesService: CategoriesService,
     private readonly countryService: CountriesService,
+    private readonly zenditGateway: ZenditGateway,
   ) {}
 
   async findAll(): Promise<Enseigne[]> {
@@ -57,5 +59,17 @@ export class EnseignesService {
     }
 
     return enseigne;
+  }
+
+  async getZenditBalance() {
+    return this.zenditGateway.getBalance();
+  }
+
+  async getESimCatalog() {
+    return this.zenditGateway.eSimOffers();
+  }
+
+  async vouchersOffers() {
+    return this.zenditGateway.vouchersOffers();
   }
 }

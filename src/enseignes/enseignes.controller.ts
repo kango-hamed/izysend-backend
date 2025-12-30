@@ -22,4 +22,19 @@ export class EnseignesController {
   create(@Body() payload: CreateEnseigneDto) {
     return this.enseignesService.create(payload);
   }
+
+  @Get('zendit/balance')
+  getZenditBalance() {
+    return this.enseignesService.getZenditBalance();
+  }
+
+  @Get('zendit/esim-catalog')
+  getESimCatalog() {
+    return this.enseignesService.getESimCatalog();
+  }
+
+  @Get('zendit/vouchers-catalog')
+  vouchersOffers() {
+    return this.enseignesService.vouchersOffers();
+  }
 }

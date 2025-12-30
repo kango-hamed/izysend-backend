@@ -73,6 +73,12 @@ export class Collection {
   @Column({ name: 'promo_code', nullable: true, default: null })
   promoCode: string;
 
+  @Column({
+    name: 'order_id',
+    type: 'uuid',
+  })
+  orderId: string;
+
   @Column({ name: 'reference' })
   reference: string;
 

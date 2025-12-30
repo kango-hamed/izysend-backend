@@ -12,6 +12,7 @@ import { CollectionsModule } from './collections/collections.module';
 import { ProviderRoutingModule } from './provider-routing/provider-routing.module';
 import { PartenairesModule } from './partenaires/partenaires.module';
 import { CategoriesModule } from './categories/categories.module';
+import { ZenditGateway } from './gateways/zendit.gateway';
 
 @Module({
   imports: [
@@ -44,6 +45,6 @@ import { CategoriesModule } from './categories/categories.module';
     CategoriesModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, ZenditGateway],
 })
 export class AppModule {}
