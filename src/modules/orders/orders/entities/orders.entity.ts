@@ -1,10 +1,14 @@
-import { CollectionStatusEnum } from 'src/modules/catalog/collections/enums/collections.enum';
 import {
     Column,
+    CreateDateColumn,
     Entity,
+    JoinColumn,
+    ManyToOne,
     PrimaryGeneratedColumn,
     UpdateDateColumn,
 } from 'typeorm';
+import { User } from '../../../identity/users/entities/users.entity';
+import { OrderStatus } from '../enums/order-status.enum';
 
 @Entity({
   name: 'orders',
@@ -13,56 +17,42 @@ export class Order {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column()
+  @Column({ type: 'decimal', precision: 10, scale: 2 })
   amount: number;
 
-  @Column({
-    nullable: true,
-  })
-  email: string;
-
-  @Column({
-    nullable: true,
-    name: 'phone_number',
-  })
-  phoneNumber: string;
+  @Column({ length: 3, default: 'XOF' })
+  currency: string;
 
   @Column({
     type: 'enum',
-    enum: CollectionStatusEnum,
-    default: CollectionStatusEnum.PENDING,
+    enum: OrderStatus,
+    default: OrderStatus.PENDING,
   })
-  status: string;
+  status: OrderStatus;
 
-  @Column({
-    type: 'uuid',
-  })
+  @Column({ name: 'payment_id', nullable: true })
+  paymentId: string;
+
+  @Column({ name: 'product_id', nullable: true })
+  productId: string;
+
+  @Column({ name: 'enseigne_id', type: 'uuid' })
   enseigneId: string;
 
-  @Column({
-    type: 'uuid',
-    nullable: true,
-  })
-  bonId: string;
-
-  @Column({
-    type: 'uuid',
-    nullable: true,
-  })
+  // Relation avec User
+  @Column({ name: 'user_id', type: 'uuid' })
   userId: string;
 
-  @Column({
-    type: 'jsonb',
-    nullable: true,
-  })
-  user: Record<string, any>;
+  @ManyToOne(() => User, { onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'user_id' })
+  user: User;
 
-  @Column()
-  countryId: string;
+  @Column({ type: 'jsonb', nullable: true })
+  metadata: Record<string, any>;
 
-  @PrimaryGeneratedColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt: Date;
 }
