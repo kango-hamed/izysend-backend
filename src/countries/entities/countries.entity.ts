@@ -1,13 +1,13 @@
+import { Enseigne } from 'src/modules/partners/enseignes/entities/enseignes.entity';
 import {
-  Column,
-  CreateDateColumn,
-  Entity,
-  OneToMany,
-  PrimaryGeneratedColumn,
-  UpdateDateColumn,
+    Column,
+    CreateDateColumn,
+    Entity,
+    OneToMany,
+    PrimaryGeneratedColumn,
+    UpdateDateColumn,
 } from 'typeorm';
 import { CountryCurrencyEnum, CountryStatusEnum } from '../enums/country.enum';
-import { Enseigne } from 'src/enseignes/entities/enseignes.entity';
 
 @Entity({
   name: 'countries',

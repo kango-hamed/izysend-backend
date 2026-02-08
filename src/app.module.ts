@@ -1,18 +1,16 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
 import { CountriesModule } from './countries/countries.module';
-import { EnseignesModule } from './enseignes/enseignes.module';
-import { OrdersModule } from './orders/orders.module';
-import { BonsModule } from './bons/bons.module';
-import { UsersModule } from './users/users.module';
-import { CollectionsModule } from './collections/collections.module';
-import { ProviderRoutingModule } from './provider-routing/provider-routing.module';
-import { PartenairesModule } from './partenaires/partenaires.module';
-import { CategoriesModule } from './categories/categories.module';
 import { ZenditGateway } from './gateways/zendit.gateway';
+import { CatalogModule } from './modules/catalog/catalog.module';
+import { IdentityModule } from './modules/identity/identity.module';
+import { OrdersModule } from './modules/orders/orders.module';
+import { PartnersModule } from './modules/partners/partners.module';
+import { PaymentsModule } from './modules/payments/payments.module';
+import { ProviderRoutingModule } from './provider-routing/provider-routing.module';
 
 @Module({
   imports: [
@@ -35,14 +33,12 @@ import { ZenditGateway } from './gateways/zendit.gateway';
       synchronize: true,
     }),
     CountriesModule,
-    EnseignesModule,
-    OrdersModule,
-    BonsModule,
-    UsersModule,
-    CollectionsModule,
     ProviderRoutingModule,
-    PartenairesModule,
-    CategoriesModule,
+    CatalogModule,
+    IdentityModule,
+    OrdersModule,
+    PartnersModule,
+    PaymentsModule,
   ],
   controllers: [AppController],
   providers: [AppService, ZenditGateway],
