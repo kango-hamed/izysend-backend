@@ -1,10 +1,10 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
 import { NestExpressApplication } from '@nestjs/platform-express';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import * as bodyParser from 'body-parser';
 import basicAuth from 'express-basic-auth';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-
+import { AppModule } from './app.module';
+ 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
@@ -45,11 +45,11 @@ async function bootstrap() {
     console.log(
       `Application is running on: http://localhost:${process.env.PORT ?? 3000}`,
     );
-    console.log(
+    console.log( 
       `Swagger is running on: http://localhost:${
         process.env.PORT ?? 3000
-      }/docs`,
-    );
+      }/docs`,  
+    ); 
   });
 }
 void bootstrap();

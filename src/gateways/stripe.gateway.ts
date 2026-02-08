@@ -5,8 +5,9 @@ import Stripe from 'stripe';
 import { StripeSessionPaymentDto } from './dto/stripe.dto';
 
 dotenv.config();
-
+ 
 const stripe = new Stripe(process.env.STRIPE_KEY ?? '');
+console.log(stripe);
 
 @Injectable()
 export class StripeGateway {
