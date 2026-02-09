@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { UsersModule } from './users/users.module';
+import { AuthModule } from './auth/auth.module';
 
 /**
  * Module Identity - Gestion de l'authentification et des utilisateurs
@@ -9,7 +10,7 @@ import { UsersModule } from './users/users.module';
  * - Auth : Authentification (à implémenter)
  */
 @Module({
-  imports: [UsersModule],
-  exports: [UsersModule],
+  imports: [UsersModule, AuthModule],
+  exports: [UsersModule, AuthModule],
 })
 export class IdentityModule {}

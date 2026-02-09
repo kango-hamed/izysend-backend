@@ -19,7 +19,7 @@ export class OrdersService {
     // private enseignesService: EnseignesService,
   ) {}
 
-  async create(userId: string, createOrderDto: CreateOrderDto): Promise<Order> {
+  async create(userId: string | null, createOrderDto: CreateOrderDto): Promise<Order> {
     // 1. Créer la commande en statut PENDING
     const order = this.ordersRepository.create({
       ...createOrderDto,
@@ -42,7 +42,7 @@ export class OrdersService {
         provider: provider,
         metadata: {
           orderId: savedOrder.id,
-          userId: userId,
+          userId: userId || 'GUEST',
         },
       };
 
