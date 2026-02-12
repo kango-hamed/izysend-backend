@@ -18,13 +18,25 @@ export class ZenditPaymentService implements IPaymentProvider {
     currency: string,
     metadata?: Record<string, any>,
   ): Promise<string> {
-    this.logger.log(`Initiating Zendit payment: ${amount} ${currency}`);
+    this.logger.log(`Initiating Zendit payment (topup): ${amount} ${currency}`);
+
+    // Validation des métadonnées requises
+    if (!metadata?.offerId || !metadata?.recipientPhoneNumber) {
+      throw new Error(
+        'Zendit requires offerId and recipientPhoneNumber in metadata',
+      );
+    }
+
+    // L'ID de transaction doit être unique pour chaque tentative
+    const clientTransactionId = metadata.transactionId || `tx-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+
+    const response = await this.zenditGateway.topup({
+      offerId: metadata.offerId,
+      recipientPhoneNumber: metadata.recipientPhoneNumber,
+      transactionId: clientTransactionId,
+    });
     
-    // TODO: Implémenter l'appel au gateway Zendit
-    // const transaction = await this.zenditGateway.createTransaction(amount, currency, metadata);
-    // return transaction.id;
-    
-    throw new Error('Zendit payment not yet implemented');
+    return response.transactionId;
   }
 
   async checkPaymentStatus(transactionId: string): Promise<PaymentStatus> {

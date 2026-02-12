@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import axios from 'axios';
 import { v4 as uuidv4 } from 'uuid';
-import { ConfigService } from '@nestjs/config';
 import {
   PawapayPayinDto,
   PredictProviderDto,
@@ -12,11 +12,13 @@ import {
 export class PawapayGateway {
   constructor(private readonly configService: ConfigService) {}
   async processPayin(payload: PawapayPayinDto): Promise<any> {
-    const url = 'https://api.sandbox.pawapay.io/v2';
+    const url =
+      this.configService.get('PAWAPAY_SANDBOX_URL') ||
+      'https://api.sandbox.pawapay.io/v2';
     const token = this.configService.get<string>('PAWAPAY_TOKEN');
     const headers = {
       'Content-Type': 'application/json',
-      Authorization: token,
+      Authorization: `Bearer ${token}`,
     };
     const providerPrediction = await this.predictProvider({
       phoneNumber: payload.phoneNumber,
@@ -52,11 +54,13 @@ export class PawapayGateway {
   }
 
   async getBalance(): Promise<any> {
-    const url = 'https://api.sandbox.pawapay.io/v2';
+    const url =
+      this.configService.get('PAWAPAY_SANDBOX_URL') ||
+      'https://api.sandbox.pawapay.io/v2';
     const token = this.configService.get<string>('PAWAPAY_TOKEN');
     const headers = {
       'Content-Type': 'application/json',
-      Authorization: token,
+      Authorization: `Bearer ${token}`,
     };
     const response = await axios.get(`${url}/wallet-balances`, { headers });
     return response.data;
@@ -65,11 +69,13 @@ export class PawapayGateway {
   async predictProvider(
     payload: PredictProviderDto,
   ): Promise<PredictProviderResponse> {
-    const url = 'https://api.sandbox.pawapay.io/v2';
+    const url =
+      this.configService.get('PAWAPAY_SANDBOX_URL') ||
+      'https://api.sandbox.pawapay.io/v2';
     const token = this.configService.get<string>('PAWAPAY_TOKEN');
     const headers = {
       'Content-Type': 'application/json',
-      Authorization: token,
+      Authorization: `Bearer ${token}`,
     };
     const data = {
       phoneNumber: payload.phoneNumber,

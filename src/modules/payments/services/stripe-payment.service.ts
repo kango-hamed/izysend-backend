@@ -19,12 +19,22 @@ export class StripePaymentService implements IPaymentProvider {
     metadata?: Record<string, any>,
   ): Promise<string> {
     this.logger.log(`Initiating Stripe payment: ${amount} ${currency}`);
+
+    const payload = {
+      amount: amount,
+      currency: currency,
+      name: metadata?.productName || 'Top Up',
+      quantity: metadata?.quantity ? Number(metadata.quantity) : 1,
+      unit_amount: amount,
+    };
+
+    const session = await this.stripeGateway.createPaymentIntent(payload);
     
-    // TODO: Implémenter l'appel au gateway Stripe
-    // const paymentIntent = await this.stripeGateway.createPaymentIntent(amount, currency, metadata);
-    // return paymentIntent.id;
+    if (session.url) {
+      return session.url;
+    }
     
-    throw new Error('Stripe payment not yet implemented');
+    return session.id;
   }
 
   async checkPaymentStatus(transactionId: string): Promise<PaymentStatus> {

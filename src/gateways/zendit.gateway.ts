@@ -1,22 +1,23 @@
 import { Injectable } from '@nestjs/common';
-import { ZenditApi } from '@zenditplatform/zendit-sdk';
-// import * as uuid from 'uuid';
-import * as dotenv from 'dotenv';
-
-dotenv.config();
-
-export const zenditAPI = new ZenditApi(process.env.ZENDIT_CLIENT_SECRET);
+import { ConfigService } from '@nestjs/config';
+import { DtoTopupPurchaseMakeInput, DtoTopupPurchaseResponse, ZenditApi } from '@zenditplatform/zendit-sdk';
 
 @Injectable()
 export class ZenditGateway {
-  constructor() {}
+  private zenditAPI: ZenditApi;
+
+  constructor(private readonly configService: ConfigService) {
+    this.zenditAPI = new ZenditApi(
+      this.configService.get('ZENDIT_CLIENT_SECRET'),
+    );
+  }
 
   ///
   /// Balance check
   ///
   async getBalance() {
     console.log('====== BALANCE CHECK ======');
-    const balance = await zenditAPI.balanceGet();
+    const balance = await this.zenditAPI.balanceGet();
     return balance;
   }
 
@@ -26,7 +27,7 @@ export class ZenditGateway {
 
   async eSimOffers() {
     console.log('\n====== ESIM CATALOG ======');
-    const { list: eSimOffers } = await zenditAPI.esimOffersGet(10, 0);
+    const { list: eSimOffers } = await this.zenditAPI.esimOffersGet(10, 0);
     return eSimOffers;
   }
 
@@ -36,7 +37,7 @@ export class ZenditGateway {
 
   async topUpOffers() {
     console.log('\n====== TOPUP OFFERS ======');
-    const topupsOffersGetBody = await zenditAPI.topupsOffersGet(10, 0);
+    const topupsOffersGetBody = await this.zenditAPI.topupsOffersGet(10, 0);
     return topupsOffersGetBody.list;
   }
 
@@ -46,7 +47,16 @@ export class ZenditGateway {
 
   async vouchersOffers() {
     console.log('\n====== VOUCHER CATALOG ======');
-    const { list: voucherOffers } = await zenditAPI.vouchersOffersGet(10, 0);
+    const { list: voucherOffers } = await this.zenditAPI.vouchersOffersGet(10, 0);
     return voucherOffers;
+  }
+
+  ///
+  /// Purchases
+  ///
+
+  async topup(data: DtoTopupPurchaseMakeInput): Promise<DtoTopupPurchaseResponse> {
+    console.log('\n====== TOPUP PURCHASE ======');
+    return this.zenditAPI.topupsPurchasesPost(data);
   }
 }

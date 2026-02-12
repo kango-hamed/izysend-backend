@@ -19,12 +19,30 @@ export class PawapayPaymentService implements IPaymentProvider {
     metadata?: Record<string, any>,
   ): Promise<string> {
     this.logger.log(`Initiating Pawapay payment: ${amount} ${currency}`);
+
+    // Validation sommaire des métadonnées requises
+    if (!metadata?.phoneNumber || !metadata?.provider) {
+      throw new Error(
+        'Pawapay requires phoneNumber and provider in metadata',
+      );
+    }
+
+    const payload = {
+      amount: amount.toString(),
+      currency,
+      phoneNumber: metadata.phoneNumber,
+      provider: metadata.provider,
+      customerMessage: metadata?.customerMessage,
+      email: metadata?.email,
+      preAuthorisationCode: metadata?.preAuthorisationCode,
+    };
+
+    const transaction = await this.pawapayGateway.processPayin(payload);
     
-    // TODO: Implémenter l'appel au gateway Pawapay
-    // const transaction = await this.pawapayGateway.createTransaction(amount, currency, metadata);
-    // return transaction.id;
-    
-    throw new Error('Pawapay payment not yet implemented');
+    // Pawapay retourne un tableau de status ou un objet deposit selon le cas,
+    // mais ici on suppose que processPayin retourne la réponse de création de dépôt.
+    // L'API v2 retourne généralement un `depositId` dans la réponse.
+    return transaction.depositId || transaction.id || 'PENDING';
   }
 
   async checkPaymentStatus(transactionId: string): Promise<PaymentStatus> {

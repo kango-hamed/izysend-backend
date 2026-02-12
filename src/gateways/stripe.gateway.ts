@@ -1,20 +1,20 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import * as dotenv from 'dotenv';
 import Stripe from 'stripe';
 import { StripeSessionPaymentDto } from './dto/stripe.dto';
-
-dotenv.config();
  
-const stripe = new Stripe(process.env.STRIPE_KEY ?? '');
-console.log(stripe);
-
 @Injectable()
 export class StripeGateway {
-  constructor(private readonly configService: ConfigService) {}
+  private stripe: Stripe;
+
+  constructor(private readonly configService: ConfigService) {
+    this.stripe = new Stripe(this.configService.get('STRIPE_KEY') ?? '', {
+      apiVersion: '2026-01-28.clover',
+    });
+  }
 
   async createPaymentIntent(payload: StripeSessionPaymentDto) {
-    const session = await stripe.checkout.sessions.create({
+    const session = await this.stripe.checkout.sessions.create({
       line_items: [
         {
           price_data: {
@@ -28,8 +28,10 @@ export class StripeGateway {
         },
       ],
       mode: 'payment',
-      success_url: 'https://google.com',
-      return_url: 'https://dribbble.com',
+      success_url:
+        this.configService.get('STRIPE_SUCCESS_URL') ?? 'https://google.com',
+      return_url:
+        this.configService.get('STRIPE_CANCEL_URL') ?? 'https://dribbble.com',
     });
     return session;
   }
